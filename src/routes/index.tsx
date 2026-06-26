@@ -602,21 +602,34 @@ function Testimonials() {
 function Contact() {
   const [sending, setSending] = useState(false);
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const fd = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const fd = new FormData(form);
     const name = String(fd.get("name") || "").trim();
     const email = String(fd.get("email") || "").trim();
+    const subject = String(fd.get("subject") || "").trim();
     const message = String(fd.get("message") || "").trim();
     if (!name || name.length > 100) return toast.error("Please enter a valid name (max 100 chars).");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 255) return toast.error("Please enter a valid email.");
     if (!message || message.length > 1000) return toast.error("Message is required (max 1000 chars).");
     setSending(true);
-    setTimeout(() => {
-      setSending(false);
-      (e.target as HTMLFormElement).reset();
+    try {
+      const emailjs = (await import("@emailjs/browser")).default;
+      await emailjs.send(
+        "service_1754fuk",
+        "template_vw0rgeb",
+        { name, email, subject: subject || "(no subject)", message },
+        { publicKey: "wWET_BEpz4XHR6rF7" },
+      );
+      form.reset();
       toast.success("Thanks! I'll get back to you shortly.");
-    }, 900);
+    } catch (err) {
+      console.error("EmailJS error", err);
+      toast.error("Couldn't send right now. Please try again or email me directly.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
