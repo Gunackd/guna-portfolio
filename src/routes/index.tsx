@@ -9,7 +9,8 @@ import {
 import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
 import { Button } from "@/components/ui/button";
-import portrait from "@/assets/guna-portrait.jpg";
+import portraitAsset from "@/assets/guna-portrait.jpg.asset.json";
+const portrait = portraitAsset.url;
 
 export const Route = createFileRoute("/")({
   head: () => ({
