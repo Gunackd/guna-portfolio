@@ -81,10 +81,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Portfolio of Guna R — Graphic Designer, UI/UX Designer, Front-End Developer, and Video Editor based in Madurai, India." },
       { name: "author", content: "Guna R" },
       { property: "og:title", content: "Guna R — Designer, Developer & Video Editor" },
-      { property: "og:description", content: "Designing experiences that inspire and engage. Branding, UI/UX, web, and motion." },
+      { property: "og:description", content: "Portfolio of Guna R — Graphic Designer, UI/UX Designer, Front-End Developer, and Video Editor based in Madurai, India." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "Guna R — Designer, Developer & Video Editor" },
+      { name: "twitter:description", content: "Portfolio of Guna R — Graphic Designer, UI/UX Designer, Front-End Developer, and Video Editor based in Madurai, India." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/af2ecf9b-fbdf-435f-a49d-b28cace387c6/id-preview-faca735f--a12333c2-d903-45eb-8641-448a4c259d26.lovable.app-1782479571643.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/af2ecf9b-fbdf-435f-a49d-b28cace387c6/id-preview-faca735f--a12333c2-d903-45eb-8641-448a4c259d26.lovable.app-1782479571643.png" },
     ],
     links: [
       {
