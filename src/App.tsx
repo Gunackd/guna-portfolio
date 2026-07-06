@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight, Mail, Phone, MapPin, Github, Linkedin, Instagram,
@@ -11,18 +10,6 @@ import { Toaster } from "@/components/ui/sonner";
 import { Button } from "@/components/ui/button";
 import portraitAsset from "@/assets/guna-portrait.jpg.asset.json";
 const portrait = portraitAsset.url;
-
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Guna R — Designer, Developer & Video Editor" },
-      { name: "description", content: "Portfolio of Guna R, a multi-disciplinary creative professional crafting brands, interfaces, web experiences, and motion." },
-      { property: "og:title", content: "Guna R — Designer, Developer & Video Editor" },
-      { property: "og:description", content: "Designing experiences that inspire and engage." },
-    ],
-  }),
-  component: Index,
-});
 
 const ROLES = ["Graphic Designer", "UI/UX Designer", "Front-End Developer", "Video Editor"];
 
@@ -119,7 +106,7 @@ function useReveal() {
   }, []);
 }
 
-function Index() {
+export default function App() {
   useReveal();
   const [filter, setFilter] = useState<string>("All");
   const projects = filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
@@ -210,7 +197,6 @@ function Hero() {
   return (
     <section id="top" className="relative isolate overflow-hidden bg-hero pt-32 pb-24 md:pt-40 md:pb-32">
       <div className="absolute inset-0 bg-grid opacity-40" aria-hidden />
-      {/* floating blobs */}
       <div aria-hidden className="pointer-events-none absolute -top-20 -left-20 h-80 w-80 rounded-full bg-primary/30 blur-3xl animate-blob" />
       <div aria-hidden className="pointer-events-none absolute top-40 right-0 h-96 w-96 rounded-full bg-accent/25 blur-3xl animate-blob" style={{ animationDelay: "-6s" }} />
       <div aria-hidden className="pointer-events-none absolute bottom-0 left-1/3 h-64 w-64 rounded-full bg-primary/20 blur-3xl animate-float" />
@@ -231,7 +217,6 @@ function Hero() {
             <span className="text-gradient">inspire & engage.</span>
           </h1>
 
-          {/* Animated role cycler */}
           <div className="mt-6 flex items-center gap-3 text-base sm:text-lg text-muted-foreground">
             <span>I'm a</span>
             <span className="relative inline-flex h-7 overflow-hidden">
@@ -271,7 +256,6 @@ function Hero() {
           </div>
         </div>
 
-        {/* Portrait */}
         <div className="relative mx-auto w-full max-w-md reveal">
           <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-primary/40 to-accent/40 blur-2xl" aria-hidden />
           <div className="absolute -inset-1 rounded-[2rem] bg-gradient-to-br from-primary to-accent opacity-80" aria-hidden />
@@ -291,7 +275,6 @@ function Hero() {
               </div>
             </div>
           </div>
-          {/* floating chips */}
           <div className="absolute -left-6 top-10 glass rounded-2xl px-3 py-2 text-xs animate-float">
             <Figma className="inline h-4 w-4 text-accent mr-1" /> Figma
           </div>
@@ -641,7 +624,6 @@ function Contact() {
           sub="I'm taking on new freelance work and full-time opportunities. Usually reply within 24 hours."
         />
         <div className="mt-14 grid gap-8 lg:grid-cols-[1fr_1.2fr]">
-          {/* info */}
           <div className="reveal glass rounded-3xl p-8">
             <h3 className="font-display text-xl font-semibold">Get in touch</h3>
             <p className="mt-2 text-sm text-muted-foreground">Reach out via any of these — happy to chat.</p>
@@ -679,7 +661,6 @@ function Contact() {
             </div>
           </div>
 
-          {/* form */}
           <form onSubmit={onSubmit} className="reveal glass rounded-3xl p-8 space-y-5">
             <div className="grid gap-5 sm:grid-cols-2">
               <div>

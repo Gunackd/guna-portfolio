@@ -1,29 +1,42 @@
-# Integrate EmailJS with the Contact Form
+## Goal
+Convert this TanStack Start project into a plain **Vite + React (single page, no router)** app, replacing the current setup in place. Preserve the current portfolio UI, styles, assets, and EmailJS contact form behavior exactly.
 
-Wire the existing contact form on the portfolio to your EmailJS account so submissions land in your inbox — no backend needed, runs entirely client-side.
+## Steps
 
-## Credentials (public, safe in code)
+1. **Reset Vite + React scaffold**
+   - Replace `vite.config.ts` with a standard Vite React config using `@vitejs/plugin-react` and `@tailwindcss/vite` (Tailwind v4), keeping the `@` → `src` path alias.
+   - Add `index.html` at project root with `<div id="root">`, the correct `<title>`, meta description, OG/Twitter tags, favicon, and Google Fonts `<link>` tags (Inter + Space Grotesk) — mirroring what `__root.tsx` currently sets.
+   - Update `package.json` scripts to `vite` / `vite build` / `vite preview`.
 
-- Service ID: `service_1754fuk`
-- Template ID: `template_vw0rgeb`
-- Public Key: `wWET_BEpz4XHR6rF7`
+2. **Remove TanStack Start**
+   - Uninstall `@tanstack/react-start`, `@tanstack/react-router`, `@lovable.dev/vite-tanstack-config`, nitro/cloudflare-related deps.
+   - Delete `src/routes/`, `src/router.tsx`, `src/routeTree.gen.ts`, `src/start.ts`, `src/server.ts`, `src/lib/error-page.ts`, `src/lib/lovable-error-reporting.ts` (server-side pieces no longer needed).
 
-EmailJS public keys are designed to live in frontend code, so no secret storage is needed.
+3. **New React entry**
+   - Create `src/main.tsx`: mounts `<App />` into `#root`, imports `./styles.css`, sets up `QueryClientProvider` (keep react-query since it's already installed) and the Sonner `<Toaster />`.
+   - Create `src/App.tsx`: renders the portfolio page (moved from the current `src/routes/index.tsx`), unchanged UI/logic including the EmailJS `emailjs.send(...)` handler and Zod validation.
 
-## Changes
+4. **Keep styles and assets intact**
+   - `src/styles.css` stays as-is (Tailwind v4 `@import "tailwindcss"` + design tokens).
+   - `src/assets/guna-portrait.jpg` and all shadcn UI components under `src/components/ui/` stay unchanged.
+   - `src/hooks/use-mobile.tsx` and `src/lib/utils.ts` stay.
 
-1. Install `@emailjs/browser`.
-2. In `src/routes/index.tsx`, update the contact form submit handler:
-   - Keep the existing Zod validation.
-   - On valid submit, call `emailjs.send(serviceId, templateId, { name, email, message }, { publicKey })`.
-   - Show a loading state on the submit button while sending.
-   - On success: success toast + reset the form.
-   - On failure: error toast with a friendly message.
+5. **Verify**
+   - Dev server boots, the page renders identically, portrait image loads, and submitting the contact form still calls EmailJS with the same service/template/public key.
 
-## Template variable note
+## Technical details
 
-Your EmailJS template must reference the variable names we send: `name`, `email`, `message` (e.g. `{{name}}`, `{{email}}`, `{{message}}` in the template body, and `{{email}}` in the Reply-To field so you can reply directly). If your template uses different names (like `from_name`, `user_email`), tell me and I'll match them.
+- Stack after migration: React 19 + Vite 7 + Tailwind CSS v4 + shadcn/ui + TanStack Query + Sonner + `@emailjs/browser` + Zod + `react-hook-form`.
+- No routing library added — it's a single-page site with in-page hash anchors already.
+- SEO metadata moves from route `head()` into static tags in `index.html`.
+- EmailJS credentials remain hardcoded client-side as they were (public key is safe to expose per EmailJS design).
 
 ## Out of scope
 
-No backend, no Lovable Cloud, no other files touched beyond the form handler and `package.json`.
+- No visual redesign, no content changes, no new features.
+- No backend / Lovable Cloud.
+- No SSR (that's the whole point of moving off TanStack Start).
+
+## Heads-up
+
+Lovable's platform is optimized for the TanStack Start template. After this migration, some Lovable-specific SSR/edge features (server functions, `/api/*` routes, SSR previews) won't be available in this project. The app will still build, preview, and publish as a static SPA.
