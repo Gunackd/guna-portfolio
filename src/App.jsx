@@ -98,7 +98,6 @@ export default function App() {
       <Experience />
       <Portfolio projects={projects} filter={filter} setFilter={setFilter}/>
       <Education />
-      <Testimonials />
       <Contact />
       <Footer />
     </div>);
