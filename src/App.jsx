@@ -75,11 +75,6 @@ const PROJECTS = [
     { title: "Drift Studio Site", category: "Website Design", desc: "Portfolio site for a creative photography studio.", tint: "from-sky-500/40 to-blue-600/30" },
 ];
 const CATEGORIES = ["All", "Graphic Design", "UI/UX Design", "Branding", "Website Design", "Video Editing"];
-const TESTIMONIALS = [
-    { name: "Aarav Mehta", role: "Founder, Nova Labs", quote: "Guna translated our messy vision into a brand we're genuinely proud of. Fast, sharp, and a real partner." },
-    { name: "Priya Sundaram", role: "Product Manager", quote: "The UI work felt like magic — clean, considered, and shipped with developer-grade attention to detail." },
-    { name: "Rahul Verma", role: "Marketing Lead", quote: "Our campaign visuals doubled engagement. Guna gets the brand and the audience equally well." },
-];
 function useReveal() {
     useEffect(() => {
         const els = document.querySelectorAll(".reveal");
