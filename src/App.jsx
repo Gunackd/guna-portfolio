@@ -434,30 +434,6 @@ function Education() {
       </div>
     </section>);
 }
-function Testimonials() {
-    return (<section id="testimonials" className="relative py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-6">
-        <SectionHeader eyebrow="Testimonials" title={<>Kind <span className="text-gradient">words</span></>}/>
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
-          {TESTIMONIALS.map((t) => (<figure key={t.name} className="reveal glass rounded-3xl p-7">
-              <Quote className="h-6 w-6 text-accent"/>
-              <blockquote className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                "{t.quote}"
-              </blockquote>
-              <figcaption className="mt-6 flex items-center gap-3">
-                <div className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-primary to-accent font-display font-bold">
-                  {t.name[0]}
-                </div>
-                <div>
-                  <div className="text-sm font-semibold">{t.name}</div>
-                  <div className="text-xs text-muted-foreground">{t.role}</div>
-                </div>
-              </figcaption>
-            </figure>))}
-        </div>
-      </div>
-    </section>);
-}
 function Contact() {
     const [sending, setSending] = useState(false);
     const onSubmit = async (e) => {
