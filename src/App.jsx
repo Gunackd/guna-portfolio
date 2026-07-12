@@ -46,16 +46,6 @@ const SERVICES = [
 ];
 const EXPERIENCE = [
     {
-        role: "Graphic Design Intern",
-        company: "Projenius Innovation Technology Pvt. Ltd.",
-        period: "June 2026 – Present",
-        points: [
-            "Designing brand assets, marketing creatives, and product visuals.",
-            "Collaborating with marketing and product teams on campaigns.",
-            "Building consistent visual systems for a growing startup.",
-        ],
-    },
-    {
         role: "Freelance Graphic Designer",
         company: "Self-employed",
         period: "2023 – Present",
