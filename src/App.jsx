@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Mail, Phone, MapPin, Github, Linkedin, Instagram, Palette, Layout, Code2, Video, Sparkles, Briefcase, GraduationCap, Figma, Image as ImageIcon, Layers, MousePointer2, Send, Star, Quote, Dribbble, ExternalLink, } from "lucide-react";
+import { ArrowRight, Mail, Phone, MapPin, Github, Linkedin, Instagram, Palette, Layout, Code2, Video, Sparkles, Briefcase, GraduationCap, Figma, Image as ImageIcon, Layers, MousePointer2, Send, Star, Dribbble, ExternalLink, } from "lucide-react";
 import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
 import { Button } from "@/components/ui/button";
@@ -75,11 +75,6 @@ const PROJECTS = [
     { title: "Drift Studio Site", category: "Website Design", desc: "Portfolio site for a creative photography studio.", tint: "from-sky-500/40 to-blue-600/30" },
 ];
 const CATEGORIES = ["All", "Graphic Design", "UI/UX Design", "Branding", "Website Design", "Video Editing"];
-const TESTIMONIALS = [
-    { name: "Aarav Mehta", role: "Founder, Nova Labs", quote: "Guna translated our messy vision into a brand we're genuinely proud of. Fast, sharp, and a real partner." },
-    { name: "Priya Sundaram", role: "Product Manager", quote: "The UI work felt like magic — clean, considered, and shipped with developer-grade attention to detail." },
-    { name: "Rahul Verma", role: "Marketing Lead", quote: "Our campaign visuals doubled engagement. Guna gets the brand and the audience equally well." },
-];
 function useReveal() {
     useEffect(() => {
         const els = document.querySelectorAll(".reveal");
@@ -103,7 +98,6 @@ export default function App() {
       <Experience />
       <Portfolio projects={projects} filter={filter} setFilter={setFilter}/>
       <Education />
-      <Testimonials />
       <Contact />
       <Footer />
     </div>);
@@ -436,30 +430,6 @@ function Education() {
               <li className="flex items-center gap-2"><MousePointer2 className="h-4 w-4 text-accent"/> Micro-interactions</li>
             </ul>
           </div>
-        </div>
-      </div>
-    </section>);
-}
-function Testimonials() {
-    return (<section id="testimonials" className="relative py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-6">
-        <SectionHeader eyebrow="Testimonials" title={<>Kind <span className="text-gradient">words</span></>}/>
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
-          {TESTIMONIALS.map((t) => (<figure key={t.name} className="reveal glass rounded-3xl p-7">
-              <Quote className="h-6 w-6 text-accent"/>
-              <blockquote className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                "{t.quote}"
-              </blockquote>
-              <figcaption className="mt-6 flex items-center gap-3">
-                <div className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-primary to-accent font-display font-bold">
-                  {t.name[0]}
-                </div>
-                <div>
-                  <div className="text-sm font-semibold">{t.name}</div>
-                  <div className="text-xs text-muted-foreground">{t.role}</div>
-                </div>
-              </figcaption>
-            </figure>))}
         </div>
       </div>
     </section>);
