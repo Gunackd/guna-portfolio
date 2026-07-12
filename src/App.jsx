@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Mail, Phone, MapPin, Github, Linkedin, Instagram, Palette, Layout, Code2, Video, Sparkles, Briefcase, GraduationCap, Figma, Image as ImageIcon, Layers, MousePointer2, Send, Star, Quote, Dribbble, ExternalLink, } from "lucide-react";
+import { ArrowRight, Mail, Phone, MapPin, Github, Linkedin, Instagram, Palette, Layout, Code2, Video, Sparkles, Briefcase, GraduationCap, Figma, Image as ImageIcon, Layers, MousePointer2, Send, Star, Dribbble, ExternalLink, } from "lucide-react";
 import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
 import { Button } from "@/components/ui/button";
